@@ -28,7 +28,7 @@
     const collapse = root.querySelector('#corpus-collapse');
     const buttons = [...root.querySelectorAll('[data-register]')];
     const cache = new Map();
-    let active = 'ideology';
+    let active = 'stances';
     let generation = 0;
 
     // All entry text is rendered as text, never injected as HTML.
@@ -58,7 +58,7 @@
 
     async function load(register) {
         if (!cache.has(register)) {
-            const pending = fetch(`data/${register}.json?v=24`, { cache: 'no-cache' })
+            const pending = fetch(`data/${register}.json?v=25`, { cache: 'no-cache' })
                 .then(response => {
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
                     return response.json();
@@ -192,5 +192,5 @@
     search.addEventListener('input', () => render());
     expand.addEventListener('click', () => content.querySelectorAll('details').forEach(node => { node.open = true; }));
     collapse.addEventListener('click', () => content.querySelectorAll('details').forEach(node => { node.open = false; }));
-    selectRegister('ideology');
+    selectRegister('stances');
 })();

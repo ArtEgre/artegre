@@ -1243,3 +1243,18 @@ main.page-transition::after {
     .rail { grid-template-columns: repeat(4, minmax(0, 1fr)) 40px; }
     .top { gap: 6px; padding-inline: 8px; }
 }
+
+/* Explicit prose alignment across viewport sizes / V.28 */
+main .paper > p,
+main .entries article > p,
+main .hero-text,
+main .lead,
+main .corpus-body p,
+main .corpus-register-info p,
+main .trivia-intro,
+main .trivia-list p {
+    text-align: justify;
+    text-align-last: start;
+    text-justify: inter-word;
+    hyphens: auto;
+}

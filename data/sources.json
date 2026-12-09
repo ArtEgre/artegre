@@ -3,62 +3,24 @@
         "id": "01",
         "title": "Horia Sima — Doctrina Legionară",
         "status": "Primary source / 1980",
-        "summary": "Madrid: Editura Mişcării Legionare, 1980. Historical document of Romanian fascist thought.",
-        "body": [
-            "The author's retrospective systematisation of Legionary doctrine, drawing chiefly upon Corneliu Zelea Codreanu and Ion Moţa. The introduction (pp. 2–12) distinguishes what Sima considers doctrine from historically contingent political programmes.",
-            "The volume is divided into Individul (pp. 13–115) and Neamul (pp. 116–232). Sima's account is an interested participant's interpretation, not an independent history of the movement. Its claims should be evaluated against the historical record and the consequences of the movement's political practice."
-        ],
-        "related": [
-            {
-                "register": "sources",
-                "id": "04",
-                "label": "Independent historical context"
-            }
-        ]
+        "summary": "Madrid: Editura Mişcării Legionare, 1980. 234 PDF pages.",
+        "body": [],
+        "related": []
     },
     {
         "id": "02",
         "title": "Constantin Papanace — Sinteza legionarismului",
         "status": "Primary source / 2002 edition",
         "summary": "Chapter VII of Mihai Eminescu – un mare precursor al legionarismului românesc, in Destinul unei generaţii, Bucharest: Scara, 2002, pp. 68–70.",
-        "body": [
-            "Papanace presents an explicitly sympathetic genealogy of Romanian nationalist thought, arguing for continuity between Eminescu and the Legionary movement. His historical and religious claims require independent verification.",
-            "The chapter explicitly retains antisemitic assumptions while discussing moral transformation. It should not be confused with the separate essay Destinul unei generaţii, which begins on p. 93 in the same collected volume."
-        ],
-        "related": [
-            {
-                "register": "sources",
-                "id": "04",
-                "label": "Independent historical context"
-            }
-        ]
+        "body": [],
+        "related": []
     },
     {
         "id": "03",
         "title": "Emil Cioran — Schimbarea la faţă a României",
         "status": "Primary source / 1990 edition",
-        "summary": "Humanitas, 1990. Originally written in 1935–1936; an essay on cultural transformation and historical consciousness.",
-        "body": [
-            "The six chapters explore the tragedy of small cultures, Romanian Adamism, perceived psychological and historical deficiencies, war and revolution, politics, and Romania's historical trajectory.",
-            "The text includes authoritarian and imperialist arguments that warrant critical examination. The supplied 1990 edition is a revised version and includes a retrospective preface dated 22 February 1990. It is not identical to the original 1936 edition."
-        ],
-        "related": [
-            {
-                "register": "sources",
-                "id": "04",
-                "label": "Historical context"
-            }
-        ]
-    },
-    {
-        "id": "04",
-        "title": "United States Holocaust Memorial Museum — Romania",
-        "status": "Independent historical reference",
-        "summary": "Holocaust Encyclopedia: https://encyclopedia.ushmm.org/content/en/article/romania",
-        "body": [
-            "The museum documents the fascist Iron Guard's antisemitic political programme and the discriminatory policies of the National Legionary State. This historical evidence provides context for reading the movement's own doctrinal and apologetic texts.",
-            "Additional reference: Elie Wiesel National Institute for the Study of the Holocaust in Romania, The Holocaust in Romania (https://www.inshr-ew.ro/en/the-holocaust-in-romania/)."
-        ],
+        "summary": "Humanitas, 1990. 143 PDF pages. Written in 1935–1936.",
+        "body": [],
         "related": []
     }
 ]

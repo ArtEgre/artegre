@@ -14,6 +14,10 @@
         stances: {
             code: 'STA', title: 'My stances',
             description: 'Positions on individual subjects.'
+        },
+        theology: {
+            code: 'THEO', title: 'My Theology',
+            description: 'Theological reflections and studies.'
         }
     };
 
@@ -54,7 +58,7 @@
 
     async function load(register) {
         if (!cache.has(register)) {
-            const pending = fetch(`data/${register}.json?v=23`, { cache: 'no-cache' })
+            const pending = fetch(`data/${register}.json?v=24`, { cache: 'no-cache' })
                 .then(response => {
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
                     return response.json();

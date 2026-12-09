@@ -1224,7 +1224,7 @@ main.page-transition::after {
         font-size: 9px;
         padding: 6px 8px;
     }
-    p { text-align: left; text-justify: auto; hyphens: none; }
+    p { text-align: justify; text-justify: inter-word; hyphens: auto; }
     .inner { padding: clamp(16px, 5vw, 30px); }
     .paper, .entries article { padding: 18px; }
     .corpus-registers button { min-height: 44px; }

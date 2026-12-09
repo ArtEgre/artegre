@@ -16,11 +16,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
+  # 01. Prepare and upload website
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -35,6 +33,19 @@ jobs:
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: "."
+
+  # 02. Deploy website
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Allow artifact propagation
+        run: sleep 15
 
       - name: Deploy to GitHub Pages
         id: deployment

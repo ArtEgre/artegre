@@ -104,3 +104,10 @@ dialog{background:#111;color:var(--paper);border:1px solid var(--red);width:min(
 
 /* Sidebar emblem */
 .rail-bottom .sidebar-emblem{width:88px;height:96px;object-fit:contain;object-position:center;background:transparent}
+
+/* Center the emblem and inscription on the sidebar's shared axis. */
+.rail-bottom{justify-items:center;gap:12px}
+.rail-bottom .sidebar-emblem{display:block;margin-inline:auto;object-position:center}
+.rail-bottom>span{text-align:center;letter-spacing:4px;padding-left:4px}
+.rail-bottom button{justify-self:stretch}
+@media(max-width:600px){.rail-bottom .sidebar-emblem,.rail-bottom>span{display:none}}

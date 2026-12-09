@@ -801,3 +801,244 @@ main.page-transition::after {
     .page.page-enter:not([hidden]) { animation: none; }
     main.page-transition::after { display: none; }
 }
+
+/* ========================================
+   CORPUS PHILOSOPHICUM / V.16
+   ======================================== */
+
+#philosophy .corpus-heading {
+    font-size: clamp(32px, 5vw, 78px);
+    line-height: 1;
+    margin-bottom: 20px;
+    overflow-wrap: normal;
+}
+
+.corpus {
+    min-width: 0;
+    border-top: 1px solid var(--line);
+    color: var(--paper);
+}
+
+.corpus [hidden] {
+    display: none !important;
+}
+
+.corpus-registers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.corpus-registers button,
+.corpus-actions button {
+    background: var(--panel);
+    color: var(--paper);
+    border: 1px solid var(--line);
+    text-transform: uppercase;
+    transition: background .15s, color .15s;
+}
+
+.corpus-registers button {
+    padding: 13px 17px;
+    font: 400 15px/1.1 var(--display);
+    letter-spacing: .025em;
+}
+
+.corpus-registers button[aria-pressed="true"],
+.corpus-registers button:hover {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+.corpus-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 30%);
+    align-items: end;
+    gap: 24px;
+    padding: 25px 0 20px;
+}
+
+.corpus-register-info h3 {
+    font: 700 clamp(24px, 3vw, 36px)/1.15 var(--display);
+    text-transform: uppercase;
+    margin: 8px 0;
+}
+
+.corpus-register-info p,
+.corpus-description,
+.corpus-body p {
+    color: #d0cdc3;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.corpus-search {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.corpus-search label,
+.corpus-tools,
+.corpus-foot,
+.corpus-id,
+.corpus-status,
+.corpus-subheading {
+    font: 11px/1.5 monospace;
+    letter-spacing: .06em;
+    color: var(--muted);
+}
+
+.corpus-search input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: 0;
+    background: #111;
+    color: var(--paper);
+    padding: 12px;
+    font: 13px monospace;
+}
+
+.corpus-tools,
+.corpus-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.corpus-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.corpus-actions button {
+    font: 10px monospace;
+    padding: 8px 10px;
+}
+
+.corpus-actions button:hover:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.corpus-actions button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+#corpus-entries {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.corpus-node {
+    background: #222220;
+    border: 1px solid var(--line);
+    min-width: 0;
+}
+
+.corpus-node.system,
+.corpus-node.record {
+    border-top: 4px solid var(--red);
+}
+
+.corpus-node > summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 22px;
+    transition: background .15s;
+}
+
+.corpus-node > summary::-webkit-details-marker { display: none; }
+.corpus-node > summary::marker { content: ""; }
+.corpus-node > summary:hover { background: #2b2b28; }
+.corpus-node > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+
+.corpus-node > summary::after {
+    content: "+";
+    color: var(--gold);
+    font: 22px/1 monospace;
+    text-align: center;
+}
+
+.corpus-node[open] > summary::after { content: "−"; }
+.corpus-node[open] > summary { border-bottom: 1px solid var(--line); }
+
+.corpus-node-title {
+    display: block;
+    font: 700 clamp(20px, 2.7vw, 35px)/1.15 var(--display);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    margin: 8px 0;
+}
+
+.corpus-id { color: var(--gold); }
+.corpus-status { text-transform: uppercase; }
+.corpus-description { display: block; }
+
+.corpus-body {
+    display: grid;
+    gap: 14px;
+    padding: 18px 22px 22px;
+}
+
+.corpus-subheading {
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-top: 3px;
+}
+
+.corpus-children { display: grid; gap: 9px; min-width: 0; }
+.corpus-node.tenet { background: #1b1b1a; border-left: 3px solid var(--gold); }
+.corpus-node.tenet > summary { padding: 14px 16px; }
+.corpus-node.tenet .corpus-node-title { font-size: clamp(18px, 2vw, 25px); }
+.corpus-node.tenet > .corpus-body { padding: 14px 16px; }
+.corpus-node.principle { background: #20201e; border-left: 2px solid var(--line); }
+.corpus-node.principle > summary { padding: 12px 14px; }
+.corpus-node.principle .corpus-node-title { font-size: clamp(16px, 1.6vw, 20px); }
+.corpus-node.principle > .corpus-body { padding: 12px 14px; }
+
+.corpus-related { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.corpus-related button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--gold);
+    font: 11px/1.4 monospace;
+    padding: 7px 10px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.corpus-related button:hover { border-color: var(--gold); }
+.corpus-empty { padding: 24px; border: 1px dashed var(--line); color: var(--muted); font: 13px/1.6 monospace; }
+.corpus-foot { color: var(--gold); }
+
+@media (max-width: 760px) {
+    .corpus-toolbar { grid-template-columns: 1fr; gap: 15px; }
+    .corpus-registers button { flex: 1 1 auto; padding: 11px; font-size: 13px; }
+    .corpus-node > summary, .corpus-body { padding: 14px; }
+}
+
+@media (max-width: 600px) {
+    #philosophy .corpus-heading { font-size: clamp(25px, 7vw, 40px); overflow-wrap: anywhere; }
+    .corpus-node > summary, .corpus-body { padding: 11px; }
+    .corpus-node.tenet > summary, .corpus-node.tenet > .corpus-body,
+    .corpus-node.principle > summary, .corpus-node.principle > .corpus-body { padding: 9px; }
+    .corpus-description, .corpus-body p { font-size: 14px; }
+    .corpus-tools { align-items: flex-start; }
+}

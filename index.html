@@ -7,7 +7,7 @@
         <meta content="ArtEgre — personal archive of philosophy, theology and computing." name="description"/>
         <title>ArtEgre | ⩩/acc</title>
         <link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
-        <link href="style.css?v=15" rel="stylesheet"/>
+        <link href="style.css?v=16" rel="stylesheet"/>
     </head>
     <body>
         <a class="skip" href="#main">Skip to content</a>
@@ -70,34 +70,44 @@
                         </aside>
                     </div>
                 </section>
-                <!-- 02 / Philosophy -->
+                <!-- 02 / Philosophy: Corpus Philosophicum -->
                 <section class="page inner" hidden="" id="philosophy">
-                    <div class="section-meta">02 / FOUNDATIONS</div>
-                    <h2>Philosophy<span>.</span></h2>
-                    <p class="lead">The philosophical currents informing this archive.</p>
-                    <div class="entries philosophy">
-                        <article>
-                            <small>01 / ΣΟΦΙΑ</small>
-                            <h3>Sophiology</h3>
-                            <p>Divine Wisdom, creation and the relationship between God and the world.</p>
-                        </article>
-                        <article>
-                            <small>02 / ATTO</small>
-                            <h3>Actual Idealism</h3>
-                            <p>Thought as a living act and the problem of subject and object.</p>
-                        </article>
-                        <article>
-                            <small>03 / FUTURE</small>
-                            <h3>Futurism</h3>
-                            <p>Creative transformation, movement and the possibilities of the future.</p>
-                        </article>
-                        <article>
-                            <small>04 / MODERNITY</small>
-                            <h3>Alternative Modernism / Metamodernism</h3>
-                            <p>Alternative trajectories of modernity and the renewed construction of meaning.</p>
-                        </article>
+                    <div class="section-meta">02 / FOUNDATIONS / CORPUS</div>
+                    <h2 class="corpus-heading">Corpus Philosophicum<span>.</span></h2>
+                    <p class="lead">An archive of philosophical systems, semantic foundations, syntheses and theoretical conceptions.</p>
+
+                    <div class="corpus" id="corpus">
+                        <div class="corpus-registers" role="group" aria-label="Corpus registers">
+                            <button type="button" data-register="systems" aria-pressed="true">Systems</button>
+                            <button type="button" data-register="semantics" aria-pressed="false">Semantics</button>
+                            <button type="button" data-register="syntheses" aria-pressed="false">Syntheses</button>
+                            <button type="button" data-register="conceptions" aria-pressed="false">Conceptions</button>
+                            <button type="button" data-register="sources" aria-pressed="false">Sources</button>
+                        </div>
+
+                        <div class="corpus-toolbar">
+                            <div class="corpus-register-info">
+                                <div class="section-meta" id="corpus-register-code">REGISTER / SYS</div>
+                                <h3 id="corpus-register-title">Systems</h3>
+                                <p id="corpus-register-description">Systems, constituent tenets and underlying principles.</p>
+                            </div>
+                            <div class="corpus-search">
+                                <label for="corpus-search">FILTER REGISTER</label>
+                                <input type="search" id="corpus-search" placeholder="Name, term or identifier" autocomplete="off"/>
+                            </div>
+                        </div>
+
+                        <div class="corpus-tools">
+                            <span id="corpus-count" role="status" aria-live="polite">Loading register…</span>
+                            <div class="corpus-actions">
+                                <button type="button" id="corpus-expand">Expand all</button>
+                                <button type="button" id="corpus-collapse">Collapse all</button>
+                            </div>
+                        </div>
+                        <div id="corpus-entries" aria-labelledby="corpus-register-title"></div>
+                        <noscript><p class="annotation">Enable JavaScript to browse the corpus registers.</p></noscript>
+                        <div class="corpus-foot"><span>ARCHIVUM / VOL. 01</span><span>IN DEVELOPMENT</span></div>
                     </div>
-                    <p class="annotation">These are introductory descriptions of the currents, not a definitive statement of my synthesis.</p>
                 </section>
                 <!-- 03 / Contact -->
                 <section class="page inner" hidden="" id="contact">
@@ -111,7 +121,7 @@
                 </section>
             </main>
         </div>
-        <footer><span>ARTEGRE / ⩩/acc</span><span>STATIC ARCHIVE · V.15</span><span>MMXXVI</span></footer>
+        <footer><span>ARTEGRE / ⩩/acc</span><span>STATIC ARCHIVE · V.16</span><span>MMXXVI</span></footer>
         <dialog id="terminal">
             <div class="terminal-head">
                 <span>⩩/acc / TTY_01</span>
@@ -125,5 +135,6 @@ Type help for commands.</pre>
             </form>
         </dialog>
         <script src="script.js?v=15"></script>
+        <script src="corpus.js?v=16"></script>
     </body>
 </html>

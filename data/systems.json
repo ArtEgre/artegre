@@ -1,0 +1,90 @@
+[
+    {
+        "id": "01",
+        "title": "System I",
+        "status": "Example / placeholder",
+        "summary": "General definition and theoretical scope.",
+        "body": [],
+        "tenets": [
+            {
+                "id": "01.01",
+                "title": "Tenet I",
+                "summary": "Definition and scope pending.",
+                "body": [],
+                "principles": [
+                    {
+                        "id": "01.01.01",
+                        "title": "Principle I",
+                        "summary": "Definition pending.",
+                        "body": [],
+                        "related": []
+                    },
+                    {
+                        "id": "01.01.02",
+                        "title": "Principle II",
+                        "summary": "Definition pending.",
+                        "body": [],
+                        "related": []
+                    }
+                ],
+                "related": []
+            },
+            {
+                "id": "01.02",
+                "title": "Tenet II",
+                "summary": "Definition and scope pending.",
+                "body": [],
+                "principles": [
+                    {
+                        "id": "01.02.01",
+                        "title": "Principle I",
+                        "summary": "Definition pending.",
+                        "body": [],
+                        "related": []
+                    },
+                    {
+                        "id": "01.02.02",
+                        "title": "Principle II",
+                        "summary": "Definition pending.",
+                        "body": [],
+                        "related": []
+                    }
+                ],
+                "related": []
+            },
+            {
+                "id": "01.03",
+                "title": "Tenet III",
+                "summary": "Definition and scope pending.",
+                "body": [],
+                "principles": [
+                    {
+                        "id": "01.03.01",
+                        "title": "Principle I",
+                        "summary": "Definition pending.",
+                        "body": [],
+                        "related": []
+                    },
+                    {
+                        "id": "01.03.02",
+                        "title": "Principle II",
+                        "summary": "Definition pending.",
+                        "body": [],
+                        "related": []
+                    }
+                ],
+                "related": []
+            }
+        ],
+        "related": []
+    },
+    {
+        "id": "02",
+        "title": "System II",
+        "status": "Example / placeholder",
+        "summary": "An additional system entry.",
+        "body": [],
+        "tenets": [],
+        "related": []
+    }
+]

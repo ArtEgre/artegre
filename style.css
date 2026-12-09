@@ -101,3 +101,6 @@ dialog{background:#111;color:var(--paper);border:1px solid var(--red);width:min(
   .inner{min-height:65vh}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Sidebar emblem */
+.rail-bottom .sidebar-emblem{width:88px;height:96px;object-fit:contain;object-position:center;background:transparent}

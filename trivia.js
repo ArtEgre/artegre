@@ -1,90 +1,40 @@
 'use strict';
 
-// Personal trivia: edit data/trivia.json to add or change facts.
+// Personal remarks: add plain strings to data/trivia.json.
 (() => {
-    const root = document.getElementById('trivia');
-    if (!root) return;
-
-    const grid = root.querySelector('#trivia-grid');
-    const filters = root.querySelector('#trivia-filters');
-    const count = root.querySelector('#trivia-count');
-    const random = root.querySelector('#trivia-random');
-    const spotlight = root.querySelector('#trivia-spotlight');
-    let records = [];
-    let active = null;
-    let lastId = null;
-
-    function element(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined) node.textContent = text;
-        return node;
-    }
-
-    function visibleRecords() {
-        return records.filter(record => active === null || record.category === active);
-    }
-
-    function fact(record, featured = false) {
-        const node = element('article', 'trivia-fact');
-        node.append(
-            element('small', 'trivia-meta', `${featured ? 'SPOTLIGHT / ' : ''}${record.id} / ${record.category}`),
-            element('h4', '', record.title),
-            element('p', '', record.text)
-        );
-        return node;
-    }
-
-    function render() {
-        const visible = visibleRecords();
-        grid.replaceChildren(...visible.map(record => fact(record)));
-        count.textContent = `${visible.length} / ${records.length} facts`;
-        if (!visible.length) grid.append(element('p', 'trivia-empty', 'No facts registered.'));
-        random.disabled = !visible.length;
-        spotlight.hidden = true;
-        spotlight.replaceChildren();
-        lastId = null;
-    }
-
-    function buildFilters() {
-        const categories = [null, ...new Set(records.map(record => record.category))];
-        filters.replaceChildren();
-        categories.forEach(category => {
-            const button = element('button', '', category === null ? 'All' : category);
-            button.type = 'button';
-            button.setAttribute('aria-pressed', String(category === active));
-            button.addEventListener('click', () => {
-                active = category;
-                [...filters.children].forEach(child => child.setAttribute('aria-pressed', String(child === button)));
-                render();
-            });
-            filters.append(button);
-        });
-    }
-
-    random.addEventListener('click', () => {
-        const visible = visibleRecords();
-        if (!visible.length) return;
-        const candidates = visible.length > 1 ? visible.filter(record => record.id !== lastId) : visible;
-        const record = candidates[Math.floor(Math.random() * candidates.length)];
-        lastId = record.id;
-        spotlight.replaceChildren(fact(record, true));
-        spotlight.hidden = false;
-    });
+    const list = document.getElementById('trivia-list');
+    const count = document.getElementById('trivia-count');
+    if (!list || !count) return;
 
     async function init() {
         try {
-            const response = await fetch('data/trivia.json?v=17');
+            const response = await fetch('data/trivia.json?v=18', { cache: 'no-cache' });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const data = await response.json();
-            if (!Array.isArray(data) || data.some(record => !record ||
-                !['id', 'category', 'title', 'text'].every(key => typeof record[key] === 'string' && record[key].trim())) ||
-                new Set(data.map(record => record.id)).size !== data.length) {
-                throw new Error('Invalid trivia records or duplicate IDs');
+
+            const remarks = await response.json();
+            if (!Array.isArray(remarks) ||
+                remarks.some(remark => typeof remark !== 'string' || !remark.trim())) {
+                throw new Error('Expected an array of non-empty strings');
             }
-            records = data;
-            buildFilters();
-            render();
+
+            const items = remarks.map((remark, index) => {
+                const item = document.createElement('li');
+                const number = document.createElement('span');
+                const text = document.createElement('p');
+
+                number.className = 'trivia-number';
+                number.setAttribute('aria-hidden', 'true');
+                number.textContent = String(index + 1).padStart(3, '0');
+                text.textContent = remark.trim();
+
+                item.append(number, text);
+                return item;
+            });
+
+            list.replaceChildren(...items);
+            count.textContent = remarks.length
+                ? `${remarks.length} ${remarks.length === 1 ? 'note' : 'notes'}`
+                : 'No personal notes yet.';
         } catch (error) {
             count.textContent = 'Trivia unavailable. Check data/trivia.json.';
             console.error('Trivia:', error);

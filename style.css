@@ -1076,72 +1076,53 @@ main.page-transition::after {
 .trivia-header h3 span { color: var(--red); }
 .trivia-intro { color: var(--muted); line-height: 1.5; }
 
-.trivia button {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--paper);
-    padding: 10px 14px;
-    font: 12px/1.3 monospace;
-    transition: background .15s, border-color .15s;
-}
-
-.trivia button:hover:not(:disabled),
-.trivia button[aria-pressed="true"] {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
-}
-
-.trivia button:disabled { opacity: .5; cursor: default; }
-
-.trivia-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 20px 0 12px;
-}
-
 .trivia-count {
     font: 11px/1.5 monospace;
     color: var(--muted);
-    margin-bottom: 12px;
+    margin: 20px 0 10px;
 }
 
-.trivia-grid {
+.trivia-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+}
+
+.trivia-list li {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 3em minmax(0, 1fr);
     gap: 12px;
+    align-items: start;
+    padding: 15px 0;
+    border-bottom: 1px solid #383835;
 }
 
-.trivia-fact {
-    min-width: 0;
-    padding: 18px 20px;
-    background: #222220;
-    border: 1px solid var(--line);
+.trivia-number {
+    color: var(--gold);
+    font: 11px/1.65 monospace;
+    padding-top: 3px;
+}
+
+.trivia-list p {
     border-left: 3px solid var(--red);
+    padding-left: 14px;
+    color: var(--paper);
+    font-size: 16px;
+    line-height: 1.65;
+    text-align: left;
+    hyphens: none;
     overflow-wrap: anywhere;
 }
 
-.trivia-meta {
-    display: block;
-    color: var(--gold);
+.trivia-footer {
+    color: var(--muted);
     font: 10px/1.5 monospace;
-    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-top: 18px;
 }
-
-.trivia-fact h4 {
-    margin: 10px 0;
-    font: 700 24px/1.1 var(--display);
-    text-transform: uppercase;
-}
-
-.trivia-fact p { color: #d0cdc3; font-size: 15px; line-height: 1.65; }
-.trivia-spotlight { margin-top: 18px; }
-.trivia-spotlight .trivia-fact { border-left-color: var(--gold); background: #30272b; }
-.trivia-spotlight[hidden] { display: none; }
-.trivia-empty { color: var(--muted); }
 
 @media (max-width: 600px) {
-    .trivia-grid { grid-template-columns: 1fr; }
-    .trivia-fact { padding: 15px; }
+    .trivia-list li { grid-template-columns: 2.4em minmax(0, 1fr); gap: 8px; }
+    .trivia-list p { font-size: 15px; padding-left: 10px; }
 }

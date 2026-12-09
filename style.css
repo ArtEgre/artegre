@@ -2,3 +2,14 @@
 @media(max-width:600px){.rail-bottom{display:block;grid-column:1/-1;padding:5px 10px}.rail-bottom img,.rail-bottom>span{display:none}.rail-bottom button{width:auto;padding:7px 10px}.brand{font-size:18px}}
 
 main{display:flex;flex-direction:column}.home:not([hidden]){flex:1;display:flex;flex-direction:column}.home .hero{flex:1;border-bottom:5px solid var(--red)}
+
+/* Politik: locally installed or user-supplied web fonts. */
+@font-face{font-family:Politik;src:local('Politik'),local('Politik Regular'),url('assets/fonts/Politik-1Rg2.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Politik;src:local('Politik Bold'),local('Politik-Bold'),url('assets/fonts/PolitikBold-R1mA.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+:root{--display:Politik,Impact,'Arial Narrow',Arial,sans-serif}
+.brand,h1,h2,.entries h3,.paper h3{font-family:var(--display);font-weight:700;letter-spacing:0}
+.rail>a{font-family:var(--display);font-weight:400;font-size:16px}
+.action{font-family:var(--display);font-weight:700;font-size:15px}
+h1{font-size:clamp(54px,9vw,150px);max-width:100%;overflow-wrap:anywhere;line-height:1.05}
+h2{overflow-wrap:anywhere}.entries h3,.paper h3{overflow-wrap:anywhere}
+@media(max-width:600px){.rail>a{font-size:11px;gap:3px}.rail a small{font-size:8px}h1{font-size:clamp(42px,12vw,75px)}}

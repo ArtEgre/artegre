@@ -1,0 +1,5 @@
+Copy these two files from your original Politik ZIP into this folder:
+Politik-1Rg2.ttf
+PolitikBold-R1mA.ttf
+
+Alternatively install the fonts on your computer for local preview. Politik by Neale Davidson / Pixel Sagas. Personal non-commercial use and web embedding permitted by supplied EULA; direct font redistribution prohibited. https://www.pixelsagas.com/

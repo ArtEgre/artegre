@@ -14,18 +14,6 @@
         semantics: {
             code: 'SEM', title: 'Semantic foundations',
             description: 'Definitions, terminology, distinctions and conceptual foundations.'
-        },
-        syntheses: {
-            code: 'SYN', title: 'Syntheses',
-            description: 'Comparative analysis and relationships between philosophical traditions.'
-        },
-        conceptions: {
-            code: 'CON', title: 'Conceptions',
-            description: 'Individual concepts, propositions, arguments and theoretical formulations.'
-        },
-        sources: {
-            code: 'SRC', title: 'Sources',
-            description: 'Primary and secondary literature, references and critical annotations.'
         }
     };
 
@@ -66,7 +54,7 @@
 
     async function load(register) {
         if (!cache.has(register)) {
-            const pending = fetch(`data/${register}.json?v=19`, { cache: 'no-cache' })
+            const pending = fetch(`data/${register}.json?v=21`, { cache: 'no-cache' })
                 .then(response => {
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
                     return response.json();
@@ -82,11 +70,11 @@
     }
 
     function references(parent, entry) {
-        if (!Array.isArray(entry.related) || !entry.related.length) return;
+        const related = (Array.isArray(entry.related) ? entry.related : []).filter(ref => ref && Object.hasOwn(registers, ref.register) && ref.id);
+        if (!related.length) return;
         const section = element('div', 'corpus-related');
         section.append(element('span', 'corpus-subheading', 'Related entries /'));
-        for (const ref of entry.related) {
-            if (!Object.hasOwn(registers, ref.register) || !ref.id) continue;
+        for (const ref of related) {
             const button = element('button', '', ref.label || ref.id);
             button.type = 'button';
             button.addEventListener('click', () => selectRegister(ref.register, ref.id));

@@ -758,3 +758,17 @@ dialog::backdrop {
     }
 
 }
+
+p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+}
+
+/* Prevent excessive word spacing on mobile */
+@media (max-width: 600px) {
+    p {
+        hyphens: auto;
+        overflow-wrap: break-word;
+    }
+}

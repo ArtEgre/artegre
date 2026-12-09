@@ -28,6 +28,19 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Romanian font glyphs
+        run: |
+          python -m pip install fonttools==4.63.0
+          output="$(mktemp -d)"
+          trap 'rm -rf "$output"' EXIT
+          python tools/patch_politik_romanian.py assets/fonts --output "$output"
+          cp "$output"/*.ttf assets/fonts/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

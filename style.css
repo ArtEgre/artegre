@@ -62,7 +62,7 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 /* Politik webfont */
 @font-face {
     font-family: Politik;
-    src: local("Politik"),local("Politik Regular"),url("assets/fonts/Politik-1Rg2.ttf") format("truetype");
+    src: url("assets/fonts/Politik-1Rg2.ttf?v=20") format("truetype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -70,7 +70,7 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 
 @font-face {
     font-family: Politik;
-    src: local("Politik Bold"),local("Politik-Bold"),url("assets/fonts/PolitikBold-R1mA.ttf") format("truetype");
+    src: url("assets/fonts/PolitikBold-R1mA.ttf?v=20") format("truetype");
     font-weight: 700;
     font-style: normal;
     font-display: swap;

@@ -261,8 +261,8 @@ function calculateAge(now = new Date()) {
 // Update displayed age
 
 function updateAge() {
-    document.getElementById('personal-age').textContent =
-        calculateAge();
+    const age = document.getElementById('personal-age');
+    if (age) age.textContent = calculateAge();
 }
 
 // Initial age calculation

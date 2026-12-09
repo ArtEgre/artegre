@@ -1,0 +1,38 @@
+<section class="page inner" hidden="" id="philosophy">
+    <div class="section-meta">02 / FOUNDATIONS / CORPUS</div>
+    <h2 class="corpus-heading">Corpus Philosophicum<span>.</span></h2>
+    <p class="lead">An archive of philosophical systems, semantic foundations, syntheses and theoretical conceptions.</p>
+
+    <div class="corpus" id="corpus">
+        <div class="corpus-registers" role="group" aria-label="Corpus registers">
+            <button type="button" data-register="systems" aria-pressed="true">Systems</button>
+            <button type="button" data-register="semantics" aria-pressed="false">Semantics</button>
+            <button type="button" data-register="syntheses" aria-pressed="false">Syntheses</button>
+            <button type="button" data-register="conceptions" aria-pressed="false">Conceptions</button>
+            <button type="button" data-register="sources" aria-pressed="false">Sources</button>
+        </div>
+
+        <div class="corpus-toolbar">
+            <div class="corpus-register-info">
+                <div class="section-meta" id="corpus-register-code">REGISTER / SYS</div>
+                <h3 id="corpus-register-title">Systems</h3>
+                <p id="corpus-register-description">Systems, constituent tenets and underlying principles.</p>
+            </div>
+            <div class="corpus-search">
+                <label for="corpus-search">FILTER REGISTER</label>
+                <input type="search" id="corpus-search" placeholder="Name, term or identifier" autocomplete="off"/>
+            </div>
+        </div>
+
+        <div class="corpus-tools">
+            <span id="corpus-count" role="status" aria-live="polite">Loading register…</span>
+            <div class="corpus-actions">
+                <button type="button" id="corpus-expand">Expand all</button>
+                <button type="button" id="corpus-collapse">Collapse all</button>
+            </div>
+        </div>
+        <div id="corpus-entries" aria-labelledby="corpus-register-title"></div>
+        <noscript><p class="annotation">Enable JavaScript to browse the corpus registers.</p></noscript>
+        <div class="corpus-foot"><span>ARCHIVUM / VOL. 01</span><span>IN DEVELOPMENT</span></div>
+    </div>
+</section>

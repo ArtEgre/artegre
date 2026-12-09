@@ -4,7 +4,7 @@
 (() => {
     const mount = document.getElementById('main');
     const pageNames = ['home', 'about', 'philosophy', 'contact'];
-    const version = '21';
+    const version = '22';
 
     async function loadPage(name) {
         const response = await fetch(`pages/${name}.html?v=${version}`);

@@ -14,6 +14,10 @@
         semantics: {
             code: 'SEM', title: 'Semantic foundations',
             description: 'Definitions, terminology, distinctions and conceptual foundations.'
+        },
+        ideology: {
+            code: 'IDEO', title: 'My Ideology',
+            description: 'Personal reflections and positions.'
         }
     };
 
@@ -54,7 +58,7 @@
 
     async function load(register) {
         if (!cache.has(register)) {
-            const pending = fetch(`data/${register}.json?v=21`, { cache: 'no-cache' })
+            const pending = fetch(`data/${register}.json?v=22`, { cache: 'no-cache' })
                 .then(response => {
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
                     return response.json();

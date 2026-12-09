@@ -66,7 +66,7 @@
 
     async function load(register) {
         if (!cache.has(register)) {
-            const pending = fetch(`data/${register}.json?v=16`)
+            const pending = fetch(`data/${register}.json?v=19`, { cache: 'no-cache' })
                 .then(response => {
                     if (!response.ok) throw new Error(`HTTP ${response.status}`);
                     return response.json();

@@ -1126,3 +1126,120 @@ main.page-transition::after {
     .trivia-list li { grid-template-columns: 2.4em minmax(0, 1fr); gap: 8px; }
     .trivia-list p { font-size: 15px; padding-left: 10px; }
 }
+
+
+/* Mobile refinement / V.26. Keep desktop composition and signature unchanged. */
+.action-arrow {
+    display: block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+}
+
+@media (max-width: 600px) {
+    body { min-height: 100svh; }
+    .shell {
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 auto;
+        min-height: 0;
+    }
+    main { flex: 1; }
+    .inner { flex: 1; min-height: 0; }
+
+    .rail {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) 44px;
+        align-items: stretch;
+    }
+    .rail > a {
+        min-width: 0;
+        min-height: 46px;
+        padding: 10px 3px;
+        gap: 4px;
+        font-size: 12px;
+        letter-spacing: 0;
+        text-align: center;
+    }
+    .rail > a[aria-current], .rail > a:hover { letter-spacing: 0; }
+    .rail-bottom {
+        grid-column: auto;
+        display: flex;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+    }
+    .rail-bottom button {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        min-height: 46px;
+        padding: 0;
+        font-size: 0;
+        text-align: center;
+        border: 1px solid #444;
+    }
+    .rail-bottom button::after {
+        content: ">_";
+        font: 14px/1 monospace;
+        letter-spacing: 0;
+    }
+    .rail a:focus-visible, .rail-bottom button:focus-visible,
+    .corpus-registers button:focus-visible { outline-offset: -3px; }
+
+    .hero {
+        min-height: 0;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+    }
+    .hero::before {
+        background: linear-gradient(180deg,
+            rgba(229,224,213,.96) 0%,
+            rgba(229,224,213,.92) 36%,
+            rgba(229,224,213,.78) 65%,
+            rgba(229,224,213,.23) 100%);
+    }
+    .hero-copy {
+        padding: clamp(52px, 9svh, 85px) 15px 26px;
+    }
+    .hero-text {
+        max-width: 30ch;
+        padding-right: 0;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+    .hero-rule { margin: 22px 0 16px; }
+    .action { margin-top: 22px; min-height: 46px; gap: 22px; }
+    .figure-label {
+        position: static;
+        align-self: flex-end;
+        max-width: calc(100% - 30px);
+        margin: 0 15px 15px;
+        font-size: 9px;
+    }
+    .vertical {
+        top: 12px;
+        right: 12px;
+        writing-mode: horizontal-tb;
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+    p { text-align: left; text-justify: auto; hyphens: none; }
+    .inner { padding: clamp(16px, 5vw, 30px); }
+    .paper, .entries article { padding: 18px; }
+    .corpus-registers button { min-height: 44px; }
+    .corpus-search input { font-size: 16px; }
+    .corpus-actions button { min-height: 40px; }
+    .corpus-node > summary { min-height: 44px; }
+    .corpus-related button { min-height: 40px; }
+    footer { flex-wrap: wrap; row-gap: 6px; }
+}
+
+@media (max-width: 480px) {
+    .rail a small { display: none; }
+}
+@media (max-width: 350px) {
+    .rail > a { font-size: 11px; }
+    .rail { grid-template-columns: repeat(4, minmax(0, 1fr)) 40px; }
+    .top { gap: 6px; padding-inline: 8px; }
+}
